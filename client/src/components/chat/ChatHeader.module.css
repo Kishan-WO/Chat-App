@@ -1,0 +1,207 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.subtitle {
+  font-size: 0.78rem;
+  color: #999;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.closeBtn:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+/* ─── Add Member ──────────────────────────────────────────────────────────── */
+
+.addBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6c63ff;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.addBtn:hover {
+  background: #ede9fe;
+}
+
+.pickerWrapper {
+  position: relative;
+}
+
+.picker {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  width: 220px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.pickerTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #555;
+  padding: 10px 14px 6px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.pickerEmpty {
+  font-size: 0.8rem;
+  color: #aaa;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.pickerList {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.pickerItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  gap: 8px;
+}
+
+.pickerItem:hover {
+  background: #f9fafb;
+}
+
+.pickerName {
+  font-size: 0.88rem;
+  color: #111;
+  font-weight: 500;
+}
+
+.pickerAddBtn {
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.pickerAddBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.deleteBtn:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.deleteBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.leaveBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.leaveBtn:hover {
+  color: #f59e0b;
+  background: #fffbeb;
+}
+
+.leaveBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.membersBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.membersBtn:hover {
+  color: #6c63ff;
+  background: #ede9fe;
+}
+
+.membersBtnActive {
+  color: #6c63ff;
+  background: #ede9fe;
+}

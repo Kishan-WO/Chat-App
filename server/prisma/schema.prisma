@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  username  String    @unique
+  email     String    @unique
+  password  String
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  sentMessages     Message[]     @relation("SentMessages")
+  receivedMessages Message[]     @relation("ReceivedMessages")
+  roomMemberships  RoomMember[]
+  roomMessages     RoomMessage[]
+  broadcasts       Broadcast[]
+  createdRooms     Room[]
+}
+
+model Message {
+  id        Int           @id @default(autoincrement())
+  content   String
+  status    MessageStatus @default(SENT)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+
+  senderId   Int
+  receiverId Int
+
+  sender   User @relation("SentMessages", fields: [senderId], references: [id])
+  receiver User @relation("ReceivedMessages", fields: [receiverId], references: [id])
+
+  @@index([senderId, receiverId])
+  @@index([receiverId])
+}
+
+model Room {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  createdById Int
+  createdBy   User @relation(fields: [createdById], references: [id])
+
+  members  RoomMember[]
+  messages RoomMessage[]
+}
+
+model RoomMember {
+  id       Int       @id @default(autoincrement())
+  joinedAt DateTime  @default(now())
+  leftAt   DateTime?
+
+  userId Int
+  roomId Int
+
+  user User @relation(fields: [userId], references: [id])
+  room Room @relation(fields: [roomId], references: [id])
+
+  @@unique([userId, roomId])
+}
+
+model RoomMessage {
+  id        Int       @id @default(autoincrement())
+  content   String
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  senderId Int
+  roomId   Int
+
+  sender User @relation(fields: [senderId], references: [id])
+  room   Room @relation(fields: [roomId], references: [id])
+
+  @@index([roomId])
+  @@index([senderId])
+}
+
+model Broadcast {
+  id        Int      @id @default(autoincrement())
+  content   String
+  createdAt DateTime @default(now())
+
+  senderId Int
+  sender   User @relation(fields: [senderId], references: [id])
+}
+
+enum MessageStatus {
+  SENT
+  DELIVERED
+  SEEN
+}
